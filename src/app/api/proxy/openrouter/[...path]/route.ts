@@ -33,7 +33,7 @@ export async function POST(req: NextRequest, { params }: { params?: Promise<{ pa
       }, { status: 401 });
     }
 
-    const CHEAPEST_MODEL = 'google/gemini-2.5-flash';
+    const CHEAPEST_MODEL = (process.env.OPENROUTER_DEFAULT_MODEL || 'google/gemini-3.1-flash-lite').trim();
     
     if (body) {
       // Жесткая защита: при использовании встроенного ключа принудительно используется только самая дешевая модель

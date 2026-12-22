@@ -18,7 +18,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ path
       // Mock models list for GET
       return NextResponse.json({
         models: [
-          { name: "models/gemini-2.5-flash", displayName: "Gemini 2.5 Flash", supportedGenerationMethods: ["generateContent"] },
+          { name: "models/gemini-3.1-flash-lite", displayName: "Gemini 3.1 Flash Lite", supportedGenerationMethods: ["generateContent"] },
           { name: "models/gemini-2.0-flash", displayName: "Gemini 2.0 Flash", supportedGenerationMethods: ["generateContent"] },
           { name: "models/gemini-1.5-flash", displayName: "Gemini 1.5 Flash", supportedGenerationMethods: ["generateContent"] }
         ]
@@ -102,7 +102,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ pat
           method: "POST",
           headers: forwardHeaders,
           body: JSON.stringify({
-            model: "google/gemini-2.5-flash",
+            model: (process.env.OPENROUTER_DEFAULT_MODEL || "google/gemini-3.1-flash-lite").trim(),
             messages,
             temperature: 0.2,
           })
@@ -134,7 +134,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ pat
     }
 
     let pathString = resolvedParams.path ? resolvedParams.path.join('/') : 'v1beta/models';
-    const serverGeminiModel = process.env.GEMINI_DEFAULT_MODEL || 'gemini-2.5-flash';
+    const serverGeminiModel = process.env.GEMINI_DEFAULT_MODEL || 'gemini-3.1-flash-lite';
     if (pathString.includes(':generateContent')) {
        pathString = pathString.replace(/models\/[^:]+:generateContent/, `models/${serverGeminiModel}:generateContent`);
     }
