@@ -24,27 +24,27 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/SmartNotes-Setup.exe',
-        destination: 'https://github.com/andreykz520-lang/smartnotes-app/releases/download/v1.0.4/SmartNotes.AI.Setup.1.0.5.exe',
+        destination: 'https://github.com/andreykz520-lang/smartnotes-app/releases/download/v1.0.4/SmartNotes.AI.Setup.1.0.7.exe',
         permanent: false,
       },
       {
         source: '/download/windows',
-        destination: 'https://github.com/andreykz520-lang/smartnotes-app/releases/download/v1.0.4/SmartNotes.AI.Setup.1.0.5.exe',
+        destination: 'https://github.com/andreykz520-lang/smartnotes-app/releases/download/v1.0.4/SmartNotes.AI.Setup.1.0.7.exe',
         permanent: false,
       },
       {
         source: '/SmartNotes-Linux.deb',
-        destination: 'https://github.com/andreykz520-lang/smartnotes-app/releases/download/v1.0.4/smartnotesapp_1.0.5_amd64.deb',
+        destination: 'https://github.com/andreykz520-lang/smartnotes-app/releases/download/v1.0.4/smartnotesapp_1.0.7_amd64.deb',
         permanent: false,
       },
       {
         source: '/SmartNotes-Linux.AppImage',
-        destination: 'https://github.com/andreykz520-lang/smartnotes-app/releases/download/v1.0.4/SmartNotes.AI-1.0.5.AppImage',
+        destination: 'https://github.com/andreykz520-lang/smartnotes-app/releases/download/v1.0.4/SmartNotes.AI-1.0.7.AppImage',
         permanent: false,
       },
       {
         source: '/SmartNotes-Linux.tar.gz',
-        destination: 'https://github.com/andreykz520-lang/smartnotes-app/releases/download/v1.0.4/smartnotesapp-1.0.5.tar.gz',
+        destination: 'https://github.com/andreykz520-lang/smartnotes-app/releases/download/v1.0.4/smartnotesapp-1.0.7.tar.gz',
         permanent: false,
       },
       {
