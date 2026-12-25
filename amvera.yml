@@ -5,7 +5,7 @@ meta:
     version: 22
 
 build:
-  additionalCommands: DATABASE_URL="$DATABASE_URL_BUILD" npm run build
+  additionalCommands: npm run build
 
 run:
   command: npm run start
