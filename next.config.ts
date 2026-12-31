@@ -21,32 +21,10 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
+    // Installer downloads (/SmartNotes-*, /download/windows) are served by
+    // route handlers as noindex landing pages, not as redirects to GitHub
+    // (GitHub's robots.txt blocks /releases/download/ for crawlers).
     return [
-      {
-        source: '/SmartNotes-Setup.exe',
-        destination: 'https://github.com/andreykz520-lang/smartnotes-app/releases/download/v1.0.4/SmartNotes.AI.Setup.1.0.8.exe',
-        permanent: false,
-      },
-      {
-        source: '/download/windows',
-        destination: 'https://github.com/andreykz520-lang/smartnotes-app/releases/download/v1.0.4/SmartNotes.AI.Setup.1.0.8.exe',
-        permanent: false,
-      },
-      {
-        source: '/SmartNotes-Linux.deb',
-        destination: 'https://github.com/andreykz520-lang/smartnotes-app/releases/download/v1.0.4/smartnotesapp_1.0.8_amd64.deb',
-        permanent: false,
-      },
-      {
-        source: '/SmartNotes-Linux.AppImage',
-        destination: 'https://github.com/andreykz520-lang/smartnotes-app/releases/download/v1.0.4/SmartNotes.AI-1.0.8.AppImage',
-        permanent: false,
-      },
-      {
-        source: '/SmartNotes-Linux.tar.gz',
-        destination: 'https://github.com/andreykz520-lang/smartnotes-app/releases/download/v1.0.4/smartnotesapp-1.0.8.tar.gz',
-        permanent: false,
-      },
       {
         source: '/pricing',
         destination: '/#pricing',
